@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="549.36pt" height="174.06pt" viewBox="0 0 549.36 174.06" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 174.06
+L 549.36 174.06
+L 549.36 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.38 33.48
+L 203.58 33.48
+L 203.58 56.88
+L 7.38 56.88
+z
+" clip-path="url(#p0d5566bfe8)" style="fill: #e2eaf0; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 7.38 58.68
+L 203.58 58.68
+L 203.58 82.08
+L 7.38 82.08
+z
+" clip-path="url(#p0d5566bfe8)" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 7.38 83.88
+L 203.58 83.88
+L 203.58 107.28
+L 7.38 107.28
+z
+" clip-path="url(#p0d5566bfe8)" style="fill: #e2eaf0; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 4.68 117.18
+L 544.68 117.18
+" clip-path="url(#p0d5566bfe8)" style="fill: none; stroke: #e2eaf0; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="5.58" y="16.537852" transform="rotate(-0 5.58 16.537852)">Financial evidence   /   constructed example</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="12.78" y="47.778047" transform="rotate(-0 12.78 47.778047)">Block</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="69.48" y="47.778047" transform="rotate(-0 69.48 47.778047)">Period</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="140.58" y="47.777656" transform="rotate(-0 140.58 47.777656)">Revenue</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #225e97" x="12.78" y="72.977656" transform="rotate(-0 12.78 72.977656)">E1</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #225e97" x="69.48" y="72.978047" transform="rotate(-0 69.48 72.978047)">Earlier</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #225e97" x="140.58" y="72.977656" transform="rotate(-0 140.58 72.977656)">80</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #225e97" x="12.78" y="98.177656" transform="rotate(-0 12.78 98.177656)">E2</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #225e97" x="69.48" y="98.177656" transform="rotate(-0 69.48 98.177656)">Later</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #225e97" x="140.58" y="98.177656" transform="rotate(-0 140.58 98.177656)">100</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 211.68 72.18
+Q 230.58 72.18 248.082458 72.18
+" style="fill: none; stroke: #506678; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 244.082458 70.18
+L 248.082458 72.18
+L 244.082458 74.18
+z
+" style="fill: #506678; stroke: #506678; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="258.48" y="46.878047" transform="rotate(-0 258.48 46.878047)">Relative change</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #225e97" x="258.48" y="73.877656" transform="rotate(-0 258.48 73.877656)">(100 − 80) / 80</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786c" x="258.48" y="99.078047" transform="rotate(-0 258.48 99.078047)">Scale   percent</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 370.08 72.18
+Q 387.63 72.18 403.782458 72.18
+" style="fill: none; stroke: #506678; stroke-width: 1.25; stroke-linecap: round"/>
+    <path d="M 399.782458 70.18
+L 403.782458 72.18
+L 399.782458 74.18
+z
+" style="fill: #506678; stroke: #506678; stroke-width: 1.25; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="416.88" y="48.678047" transform="rotate(-0 416.88 48.678047)">Restricted AST</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786c" x="416.88" y="74.777656" transform="rotate(-0 416.88 74.777656)">0.25 → 25%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="416.88" y="99.078047" transform="rotate(-0 416.88 99.078047)">Valid execution</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b23138" x="7.38" y="136.878047" transform="rotate(-0 7.38 136.878047)">Semantic check</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="129.78" y="136.878047" transform="rotate(-0 129.78 136.878047)">Reversing the years also yields a valid expression.</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142f43" x="129.78" y="159.378047" transform="rotate(-0 129.78 159.378047)">The executor cannot decide which year the question asks about.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0d5566bfe8">
+   <rect x="4.68" y="4.68" width="540" height="164.7"/>
+  </clipPath>
+ </defs>
+</svg>

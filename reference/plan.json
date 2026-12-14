@@ -1,0 +1,1 @@
+{"kind":"service","raw":[928,944,960],"packed":[768],"group":4,"traces":32,"seed":428731,"chunk":4096,"min_mib":380,"inject":false,"fused":true,"percent":80,"prospective":true,"draws":10000,"bootstrap_seed":737332,"ttft_s":5,"end_s":20,"minimum_saving":0.15,"loss":0.05,"tail":0.1}

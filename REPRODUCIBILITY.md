@@ -1,0 +1,41 @@
+# Reproducing the dissertation analyses
+
+Use the [installation instructions](README.md#run-locally) from the tagged checkout. No editable install, environment variables or parent checkout are required. The primary replay targets CPython 3.12 on Windows with pinned NumPy and Matplotlib. Run `python -m docqa --help` for the menu. Every analysis checks SHA-256 over the reference files before producing JSON on stdout. `python -m docqa all` runs all nine entries.
+
+## Panel map
+
+| Chapter | Command | Unit, estimator and expected result |
+|---|---|---|
+| 8 | `python -m docqa receipts` | Total-price ANLS against 3,072. The 100 CORD development questions form 99 groups. For 450 SROIE receipts in 144 groups the adjusted lower limits are −0.01369 at 1,280 and −0.00977 at 1,536. Only the latter clears −0.01. |
+| 8, 9 | `python -m docqa format` | Summary only, 36 DUDE sources, two questions each. Strict JSON (M0Q0) and direct (M0) yield 0.0278 and 0.3199 ANLS. M1 adds reuse, M2/M3 are paged Raw/Packed, M4/M5 optimized Raw/Packed. |
+| 9 | `python -m docqa slides` | 31 source groups, 116 SlideVQA questions, six arms. All 20 pages, cap 192 per page. Both EM and F1 must clear −0.02 against native HF. Packed minus HF wall time averages −0.457 s. All 116 trajectories match Raw with reuse. |
+| 9 | `python -m docqa pdf` | Seven processes, 54 DUDE sources, 108 questions each, cap 192 per page. Full reader time saving versus HF has a 97.5% interval of 25.62–36.33%. Expanded Packed/Raw time ratio has a 95% interval of 0.9810–1.0381. |
+| 9 | `python -m docqa model` | Same 54 documents. 4B Raw and Packed both score 0.4074 ANLS. The 2B Raw score of 0.3729 belongs to a separate process. Packing cannot be credited with the model change. |
+| 10 | `python -m docqa context` | Seed 936, 32,768 positions, 3,072 MiB KV plus workspace. Raw refuses and Packed peaks at 3,010.2 MiB. Seed 1703 checks continuation against Raw at 4,096 MiB. Seeds 811–813 share 4,096 MiB and give board peaks averaging 10,497.1 and 9,803.1 MiB. |
+| 11 | `python -m docqa fixed` | 32 paired traces, two lanes, prompt seed 428731, 4,096 input and 64 output tokens, arrivals at 0, 0, 0.25 and 0.25 s. Packed mean rate 1.56780 requests/s. See joint decision below. |
+| 11 | `python -m docqa natural` | Cap 160 per page. Mean trace rates on slides at three allocations, pooled rates on 36 PDF traces. At 502.52 MiB, PDF Raw achieves 2.4044 and Packed 2.3262 timely requests/s. |
+| A | `python -m docqa votes` | The order is 1701, 1702, 1703. Per-question equivalence classes replace the literal signatures. First agreement selects the first representative. Three distinct votes select 1701. Mean calls are 2.18598 on TAT-DQA and 2.16523 on TAT-QA. These counts do not measure latency. |
+
+## What is recomputed
+
+- Source-group bootstrap draws retain every paired question with multiplicity. Use 10,000 percentile draws. Receipt seed 20261208 uses the 1.25th percentile for two SROIE candidates. Slides use 180310 in reference order. The 54-source PDF time comparison uses 20261213 in source order. Similarity and exact-match scores are recorded evaluator outputs. No official scorer or labels are bundled.
+- Fixed service uses the mean of four timely completions divided by each trace duration. Ratios are formed after averaging. The 5 s first-token and 20 s completion deadlines apply jointly. `plan.json` specifies the criteria. Paired resampling with seed 737332 recomputes request percentiles within each of 10,000 trace draws and repeats with contiguous blocks of four. The code compares estimates and interval endpoints with `expected.json` to absolute tolerance 1e-12. All three Raw references must pass. Require at least 15% physical slab savings and a rate lower bound of 0.95. Upper limits are +5% for means and sampled host and board peaks and +10% for P95 and P99. Exact output agreement is checked by digest. Inventory prompts have no task labels.
+- For natural PDF traffic divide total timely counts by total seconds. Correct and timely also requires full credit. Slide intervals use trace resampling. Longer overlap, queueing and natural termination differ from fixed-length traffic.
+- Raw request memory fields and `backing` are bytes. The latter is final KV plus workspace. NVML samples the whole board. Allocation peaks and reservations come from the framework. Slab capacity includes unused space. Figures distinguish MiB and GiB.
+- `python render_figures.py` writes 23 editable SVGs and corresponding PDFs. It overwrites generated files in `figures/`. Analytical schematics are illustrative. Figure inputs for the CPU locality, 36-source ledger comparison and phase decomposition are frozen manuscript summaries. The board scatter uses relative sample times for slide trace 0 at nominal 640 MiB. Comparing vector file bytes across different font installations is unreliable.
+
+## Inputs and original runtime
+
+Use the publishers' access procedures for [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2), [SROIE](https://rrc.cvc.uab.cat/?ch=13), [SlideVQA](https://github.com/nttmdlab-nlp/SlideVQA), [DUDE](https://github.com/duchallenge-team/dude), [TAT-DQA](https://github.com/NExTplusplus/TAT-DQA) and [TAT-QA](https://github.com/NExTplusplus/TAT-QA). Retain their terms. CORD uses a test subset for development, SROIE uses 450 of 626 training rows. DUDE panels use separate publisher training sources. Votes use the arithmetic test subsets with the original exclusion on transfer. No questions, answers, page images, PDFs, weights or adapters are distributed.
+
+`selection.json` maps panel-local question indices to source clusters and SHA-256 of the original question identifier encoded as UTF-8. CORD uses project IDs of the form `cord-test-036`. SROIE is in sorted ID order. DUDE pairing uses the original compound question IDs. Fixed prompt hashes cover compact JSON arrays of token IDs. This manifest supports matching against authorized copies. It cannot reconstruct unavailable pages, private input adapters or training checkpoints. Request digests cover generated token IDs, position records and logit digests where recorded. The 36-document format panel contains only aggregate outcomes.
+
+For original inference use the model providers' files at [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/tree/89644892e4d85e24eaac8bacfd4f463576704203) or [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17). Verify asset hashes in `runtime.json`. The numerical specialist used [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca), BF16, LoRA rank 16, scaling 32, dropout 0.05, maximum input 2,048 and greedy non-thinking decode.
+
+The main panels used a single RTX 5070 Ti 16 GB, Windows WDDM driver 610.88, Python 3.11.15, PyTorch 2.11.0+cu128 and Transformers 5.14.1. BF16, SDPA on the native path, greedy generation and 128 output tokens for document requests. Frozen source uses PyTorch NVRTC, the current device SM, C++17 and disabled implicit FMA contraction. It requires neither Triton nor a separate nvcc build. The host link was not pinned in the retained runtime record. WSL compatibility observations are separate.
+
+## Optional GPU check
+
+In a separate Windows environment matching that PyTorch build with NumPy installed, run `python -m docqa.gpu` at the checkout root. This compiles all three CUDA sources, checks 229,376 BF16 words with zero expected mismatches and compares mixed pages with Raw at eight lengths including a masked-tail mutation. The test exercises the page encoder, restoration, paged attention and merge. Fused prefill is compiled only. The cache wrapper assumes a single owner, immutable shared tensors and an identity that includes all relevant preprocessing settings. CPU tests use a byte buffer in place of device allocation for extent accounting.
+
+The tag supports replay of the listed evidence and isolated checks. A complete rerun from original media, scheduler recovery, the bounded-escape engine, historical transfer-codec comparisons, external servers and specialist training require additional infrastructure. Hardware timings can change with driver, link, allocator history and workload order. No new speed or quality estimate follows from the tests.

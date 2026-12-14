@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying MSc dissertation and identify this artifact version."
+title: "Quality-Constrained Resource Optimization for Multimodal Inference: Exact State Representation, Workload-Aware Execution, and Capacity–Service Trade-offs"
+authors:
+  - family-names: Han
+    given-names: Yijun
+version: "v1.0.0-thesis"
+repository-code: "https://github.com/JerroldHann/quality-constrained-document-qa"
+type: software
+preferred-citation:
+  type: thesis
+  authors:
+    - family-names: Han
+      given-names: Yijun
+  title: "Quality-Constrained Resource Optimization for Multimodal Inference: Exact State Representation, Workload-Aware Execution, and Capacity–Service Trade-offs"
+  institution:
+    name: "The Hong Kong Polytechnic University"
+  year: 2026
+  thesis-type: "MSc in Information Technology"
